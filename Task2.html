@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Red & Black To-Do List</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #0d0d0d; /* Black background */
+      color: #fff;
+      position: relative;
+    }
+
+    .todo-container {
+      background: #1a1a1a; /* Dark gray container */
+      padding: 25px 30px;
+      border-radius: 15px;
+      box-shadow: 0px 6px 20px rgba(255, 0, 0, 0.4);
+      width: 360px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #ff1a1a; /* Red title */
+      letter-spacing: 1px;
+    }
+
+    .input-area {
+      display: flex;
+      margin-bottom: 15px;
+    }
+
+    .input-area input {
+      flex: 1;
+      padding: 12px;
+      border: 2px solid #ff1a1a;
+      border-radius: 8px;
+      background: #0d0d0d;
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .input-area input:focus {
+      outline: none;
+      border-color: #ff4d4d;
+    }
+
+    .input-area button {
+      margin-left: 10px;
+      padding: 12px 18px;
+      border: none;
+      background: #ff1a1a;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .input-area button:hover {
+      background: #e60000;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    ul li {
+      background: #262626;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    ul li.completed {
+      text-decoration: line-through;
+      color: gray;
+      background: #1a1a1a;
+    }
+
+    .delete-btn {
+      background: #ff1a1a;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .delete-btn:hover {
+      background: #e60000;
+    }
+
+    /* Footer watermark */
+    .footer {
+      position: fixed;
+      bottom: 10px;
+      right: 15px;
+      font-size: 14px;
+      color: #ff1a1a;
+      font-weight: bold;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="todo-container">
+    <h2> To-Do List </h2>
+    <div class="input-area">
+      <input type="text" id="taskInput" placeholder="Enter a task...">
+      <button onclick="addTask()">Add</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+  <!-- Footer watermark -->
+  <div class="footer">Made by U.Sujith Paul</div>
+
+  <script>
+    function addTask() {
+      const taskInput = document.getElementById("taskInput");
+      const taskText = taskInput.value.trim();
+
+      if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+      }
+
+      const li = document.createElement("li");
+      li.textContent = taskText;
+
+      // Toggle completed
+      li.addEventListener("click", () => {
+        li.classList.toggle("completed");
+      });
+
+      // Delete button
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "X";
+      deleteBtn.className = "delete-btn";
+      deleteBtn.onclick = (e) => {
+        e.stopPropagation(); // prevent task toggle
+        li.remove();
+      };
+
+      li.appendChild(deleteBtn);
+      document.getElementById("taskList").appendChild(li);
+      taskInput.value = "";
+    }
+  </script>
+</body>
+</html>
